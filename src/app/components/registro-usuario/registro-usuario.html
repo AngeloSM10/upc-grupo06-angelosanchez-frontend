@@ -1,0 +1,97 @@
+<app-menu></app-menu>
+<div class="container">
+  <mat-toolbar color="primary">
+    <span role="heading">Registro de Nuevo Usuario</span>
+  </mat-toolbar>
+
+  <form [formGroup]="forms"
+    class="form-grid"
+    autocomplete="off"
+    (ngSubmit)="enviar()"
+    style="margin-top: 20px;"
+  >
+
+    <mat-form-field>
+      <mat-label>Nombres</mat-label>
+      <input matInput formControlName="nombres" placeholder="Ej. Juan Carlos" maxlength="100" />
+      <mat-error>Los nombres son obligatorios (mínimo 2 caracteres)</mat-error>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Apellidos</mat-label>
+      <input matInput formControlName="apellidos" placeholder="Ej. Perez Rojas" maxlength="100" />
+      <mat-error>Los apellidos son obligatorios (mínimo 2 caracteres)</mat-error>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>DNI</mat-label>
+      <input matInput formControlName="dni" placeholder="8 dígitos" maxlength="8" inputmode="numeric" />
+      <mat-error>El DNI debe tener exactamente 8 dígitos</mat-error>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Fecha de nacimiento</mat-label>
+      <input matInput type="date" formControlName="fechaNacimiento" [max]="hoy" />
+      <mat-error>Ingrese una fecha de nacimiento</mat-error>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Login</mat-label>
+      <input matInput formControlName="login" placeholder="Ej. jperez" maxlength="15" autocomplete="off" />
+      <mat-error>El login es obligatorio (3 a 15 caracteres)</mat-error>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Correo</mat-label>
+      <input matInput formControlName="correo" placeholder="Ej. jperez@gmail.com" maxlength="45" />
+      <mat-error *ngIf="forms.controls.correo.hasError('required')">El correo es obligatorio</mat-error>
+      <mat-error *ngIf="forms.controls.correo.hasError('email')">Correo no válido</mat-error>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Contraseña</mat-label>
+      <input matInput formControlName="password" [type]="hidePassword ? 'password' : 'text'"
+             maxlength="50" autocomplete="new-password" />
+      <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword"
+              [attr.aria-label]="'Mostrar u ocultar contraseña'">
+        <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+      </button>
+      <mat-error>La contraseña es obligatoria (mínimo 4 caracteres)</mat-error>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Confirmar contraseña</mat-label>
+      <input matInput formControlName="confirmaPassword" [type]="hidePassword ? 'password' : 'text'"
+             maxlength="50" autocomplete="new-password" />
+      <mat-hint *ngIf="forms.hasError('passwordsDistintos') && forms.controls.confirmaPassword.touched"
+                style="color: #b3261e;">
+        Las contraseñas no coinciden
+      </mat-hint>
+      <mat-error>Confirme la contraseña</mat-error>
+    </mat-form-field>
+
+    <mat-form-field class="grid-full">
+      <mat-label>Dirección</mat-label>
+      <input matInput formControlName="direccion" placeholder="Ej. Av. Lima 123" maxlength="200" />
+    </mat-form-field>
+
+    <!-- Selección múltiple = filas de la tabla usuario_has_rol -->
+    <mat-form-field class="grid-full">
+      <mat-label>Roles del usuario</mat-label>
+      <mat-select formControlName="idRoles" multiple placeholder="Seleccione uno o más roles">
+        <mat-option *ngFor="let aux of lstRoles()" [value]="aux.idRol">
+          {{ aux.nombre }}
+        </mat-option>
+      </mat-select>
+      <mat-error>Seleccione al menos un rol</mat-error>
+    </mat-form-field>
+
+    <div class="grid-full form-actions">
+      <button mat-raised-button color="primary" type="submit">
+        <mat-icon>save</mat-icon>
+        <span>Registrar Usuario</span>
+      </button>
+    </div>
+
+  </form>
+</div>

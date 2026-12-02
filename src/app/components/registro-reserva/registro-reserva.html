@@ -1,0 +1,81 @@
+<app-menu></app-menu>
+<div class="container">
+  <mat-toolbar color="primary">
+    <mat-icon aria-hidden="true" style="margin-right: 8px;">event_seat</mat-icon>
+    <span role="heading" aria-level="1">Registro de Reserva</span>
+  </mat-toolbar>
+
+  <form [formGroup]="forms"
+        class="form-grid"
+        autocomplete="off"
+        (ngSubmit)="enviar()"
+        style="margin-top: 20px;">
+
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Cliente</mat-label>
+      <mat-select formControlName="usuario" placeholder="Seleccione un cliente">
+        @for (u of lstUsuarios(); track u.idUsuario) {
+          <mat-option [value]="u.idUsuario">{{ u.nombreCompleto }}</mat-option>
+        }
+      </mat-select>
+      @if (forms.controls.usuario.hasError('required')) {
+        <mat-error>Seleccione un cliente</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Mesa</mat-label>
+      <mat-select formControlName="mesa" placeholder="Seleccione una mesa">
+        @for (m of lstMesas(); track m.idMesa) {
+          <mat-option [value]="m.idMesa">{{ m.numeroMesa }}</mat-option>
+        }
+      </mat-select>
+      @if (forms.controls.mesa.hasError('required')) {
+        <mat-error>Seleccione una mesa</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Fecha y hora</mat-label>
+      <input matInput type="datetime-local" formControlName="fecha" />
+      @if (forms.controls.fecha.hasError('required')) {
+        <mat-error>Ingrese la fecha y hora</mat-error>
+      } @else if (forms.controls.fecha.hasError('fechaPasada')) {
+        <mat-error>La fecha no puede estar en el pasado</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Número de personas</mat-label>
+      <input matInput type="number" formControlName="personas" placeholder="Ej. 4" min="1" max="20" />
+      @if (forms.controls.personas.hasError('required')) {
+        <mat-error>Ingrese el número de personas</mat-error>
+      } @else if (forms.controls.personas.hasError('min') || forms.controls.personas.hasError('max')) {
+        <mat-error>Debe ser entre 1 y 20 personas</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Estado de la reserva</mat-label>
+      <mat-select formControlName="estado" placeholder="Seleccione un estado">
+        @for (e of lstEstados(); track e.idDataCatalogo) {
+          <mat-option [value]="e.idDataCatalogo">{{ e.descripcion }}</mat-option>
+        }
+      </mat-select>
+      @if (forms.controls.estado.hasError('required')) {
+        <mat-error>Seleccione un estado</mat-error>
+      }
+    </mat-form-field>
+
+    <div class="grid-full form-actions">
+      <button mat-raised-button color="primary" type="submit" [disabled]="guardando()">
+        <mat-icon>save</mat-icon>
+        <span>Registrar Reserva</span>
+      </button>
+      <button mat-stroked-button type="button" (click)="limpiar()">
+        <mat-icon>clear_all</mat-icon>
+        <span>Limpiar</span>
+      </button>
+    </div>
+  </form>
+</div>

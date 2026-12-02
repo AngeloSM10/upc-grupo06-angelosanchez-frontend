@@ -1,0 +1,90 @@
+1)Clonar el Backend en el Eclipse
+https://gitlab.com/jorgejacinto9701/upc_arq_semana06_202602.git
+
+2)Clonar Frontend en el Visual Code
+https://gitlab.com/jorgejacinto9701/angular-upc-frontend-2026.git
+
+git clone https://gitlab.com/jorgejacinto9701/angular-upc-frontend-2026.git
+cd angular-upc-frontend-2026
+code .
+npm install
+ng serve -o
+
+Colocar en el chrome
+http://localhost:4200/login
+
+
+Registrar Producto
+---------------
+-Entidades
+ng g i models/categoria
+ng g i models/producto
+
+-Services
+ng g s services/producto-service --skip-tests
+ng g s services/util-service --skip-tests
+
+-Componentes
+ng g c components/registro-producto --skip-tests 
+
+
+Bajar los cambios
+-----------
+git fetch origin
+git reset --hard origin/master 
+git clean -fd
+
+
+Registro Docente
+---------------------------
+-Entidades
+ng g i models/docente
+ng g i models/ubigeo
+
+-Services
+ng g s services/docente-service --skip-tests
+ng g s services/ubigeo-service --skip-tests
+
+-Componentes
+ng g c components/registro-docente --skip-tests 
+
+Endpoint-Ubigeo
+-------------------------
+http://localhost:8091/api/ubigeo/listaDepartamento
+http://localhost:8091/api/ubigeo/listaProvincia/Lima
+http://localhost:8091/api/ubigeo/listaDistrito/Lima/Lima
+
+Lista Revista
+---------------------------
+-Entidades
+ng g i models/revista
+ng g i models/pais
+ng g i models/datacatalogo
+
+-Services
+ng g s services/revista-service --skip-tests
+
+-Componentes
+ng g c components/lista-revista --skip-tests
+ng g c components/lista-revista-material --skip-tests
+
+EndPoint
+http://localhost:8091/api/revistas
+
+Lista Usuario - End Point Libre
+---------------------------
+
+https://jsonplaceholder.typicode.com/users
+
+-Entidades
+ng g i models/user
+ng g i models/address
+ng g i models/geo
+
+-Services
+ng g s services/user-service --skip-tests
+
+-Componentes
+ng g c components/lista-user --skip-tests
+
+ 

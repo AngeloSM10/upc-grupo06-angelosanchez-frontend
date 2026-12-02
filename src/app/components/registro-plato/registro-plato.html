@@ -1,0 +1,71 @@
+<app-menu></app-menu>
+<div class="container mt-4">
+  <h2>Registro de Nuevo Plato</h2>
+
+  <!-- Alertas de éxito o error -->
+  @if (mensajeExito) {
+    <div class="alert alert-success">{{ mensajeExito }}</div>
+  }
+  @if (mensajeError) {
+    <div class="alert alert-danger">{{ mensajeError }}</div>
+  }
+
+  <form (ngSubmit)="registrar(formPlato)" #formPlato="ngForm">
+    
+    <!-- Fila 1: Nombre y Categoría -->
+    <div class="row mb-3">
+      <div class="col-md-6">
+        <label for="nombre" class="form-label">Nombre</label>
+        <input type="text" id="nombre" name="nombre" class="form-control" 
+               [(ngModel)]="plato.nombre" required>
+      </div>
+      <div class="col-md-6">
+        <label for="categoria" class="form-label">Categoría</label>
+        <input type="text" id="categoria" name="categoria" class="form-control" 
+               [(ngModel)]="plato.categoria" required>
+      </div>
+    </div>
+
+    <!-- Fila 2: Precio y Tiempo -->
+    <div class="row mb-3">
+      <div class="col-md-3">
+        <label for="precio" class="form-label">Precio</label>
+        <input type="text" id="precio" name="precio" class="form-control" 
+               [(ngModel)]="plato.precio" placeholder="Ej. 25.50" required>
+      </div>
+      <div class="col-md-3">
+        <label for="tiempo" class="form-label">Tiempo (minutos)</label>
+        <input type="number" id="tiempo" name="tiempo" class="form-control" 
+               [(ngModel)]="plato.tiempo" required>
+      </div>
+    
+      <div class="col-md-3">
+        <label for="fechaIncorporacion" class="form-label">Fecha de Incorporación</label>
+        <input type="date" id="fechaIncorporacion" name="fechaIncorporacion" class="form-control" 
+               [(ngModel)]="plato.fechaIncorporacion" required>
+      </div>
+      <div class="col-md-3">
+        <label for="nivelPicante" class="form-label">Nivel Picante</label>
+        <select id="nivelPicante" name="nivelPicante" class="form-control" [(ngModel)]="plato.nivelPicante" required>
+          <option value="">Seleccione...</option>
+          <option value="Ninguno">Ninguno</option>
+          <option value="Bajo">Bajo</option>
+          <option value="Medio">Medio</option>
+          <option value="Alto">Alto</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Fila 4: Descripción (ocupa toda la fila por ser más extensa) -->
+    <div class="mb-3">
+      <label for="descripcion" class="form-label">Descripción</label>
+      <textarea id="descripcion" name="descripcion" class="form-control" 
+                [(ngModel)]="plato.descripcion" rows="3"></textarea>
+    </div>
+
+    <!-- Botón Enviar -->
+    <button type="submit" class="btn btn-primary" [disabled]="!formPlato.form.valid">
+      Registrar Plato
+    </button>
+  </form>
+</div>

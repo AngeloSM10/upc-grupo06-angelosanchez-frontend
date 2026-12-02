@@ -1,0 +1,169 @@
+.container {
+  padding-bottom: 40px;
+}
+
+mat-toolbar {
+  border-radius: 6px;
+}
+
+.intro {
+  margin: 16px 0;
+  color: #475569;
+}
+
+.panel {
+  margin-top: 20px;
+  padding: 16px 20px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+.panel h3 {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.panel.demo {
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+
+.opciones {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.opciones label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.opciones small,
+.ayuda {
+  color: #64748b;
+}
+
+.ayuda {
+  margin: 10px 0 0;
+  font-size: 0.9rem;
+}
+
+/* Tablas */
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla th,
+.tabla td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.tabla th {
+  text-align: left;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #475569;
+  background: #f8fafc;
+}
+
+.tabla .num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tabla .vacio {
+  text-align: center;
+  color: #94a3b8;
+  padding: 18px;
+}
+
+.tabla tfoot td {
+  border-bottom: 0;
+  background: #f8fafc;
+}
+
+tr.inconsistente td {
+  background: #fef2f2;
+}
+
+.etiqueta {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.etiqueta.buena {
+  color: #15803d;
+  background: #dcfce7;
+}
+
+.etiqueta.mala {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+/* Botones y mensajes */
+.acciones {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.acciones button {
+  min-width: 170px;
+}
+
+.resultado {
+  margin-top: 20px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  border-left: 6px solid;
+}
+
+.resultado.ok {
+  color: #14532d;
+  background: #dcfce7;
+  border-color: #16a34a;
+}
+
+.resultado.rollback {
+  color: #1e3a8a;
+  background: #dbeafe;
+  border-color: #2563eb;
+}
+
+.resultado.fantasma {
+  color: #7f1d1d;
+  background: #fee2e2;
+  border-color: #dc2626;
+}
+
+.resultado.validacion {
+  color: #78350f;
+  background: #fef3c7;
+  border-color: #d97706;
+}
+
+.historial-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.historial-head h3 {
+  margin: 0;
+}

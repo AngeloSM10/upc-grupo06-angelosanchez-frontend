@@ -1,0 +1,144 @@
+<app-menu></app-menu>
+<div class="container">
+  <mat-toolbar color="primary">
+    <mat-icon aria-hidden="true" style="margin-right: 8px;">person</mat-icon>
+    <span role="heading" aria-level="1">Consulta Dinámica de Proveedores</span>
+  </mat-toolbar>
+
+  <form [formGroup]="forms2"
+        class="form-grid"
+        autocomplete="off"
+        (ngSubmit)="filtrar()"
+        style="margin-top: 20px;">
+
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Nombre</mat-label>
+      <input matInput formControlName="nombre" placeholder="Ej. Lapicero" maxlength="80" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>DNI</mat-label>
+      <input matInput formControlName="dni" placeholder="Ej. 12345678" maxlength="8" />
+      @if (forms2.controls.dni.hasError('pattern')) {
+        <mat-error>El DNI debe tener 8 dígitos</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>País</mat-label>
+      <mat-select formControlName="pais" placeholder="Seleccione un país">
+        <mat-option [value]="-1">[Todos]</mat-option>
+        @for (pais of lstPaises(); track pais.idPais) {
+          <mat-option [value]="pais.idPais">{{ pais.nombre }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Tipo</mat-label>
+      <mat-select formControlName="tipo" placeholder="Seleccione un tipo">
+        <mat-option [value]="-1">[Todos]</mat-option>
+        @for (tipo of lstTipos(); track tipo.idDataCatalogo) {
+          <mat-option [value]="tipo.idDataCatalogo">{{ tipo.descripcion }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Estado</mat-label>
+      <mat-select formControlName="estado" placeholder="Seleccione un estado">
+        <mat-option [value]="-1">[Todos]</mat-option>
+        <mat-option [value]="0">Inactivo</mat-option>
+        <mat-option [value]="1">Activo</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <div class="grid-full form-actions">
+      <button mat-raised-button color="primary" type="submit">
+        <mat-icon>search</mat-icon>
+        <span>Filtrar</span>
+      </button>
+      <button mat-stroked-button type="button" (click)="limpiar()">
+        <mat-icon>clear_all</mat-icon>
+        <span>Limpiar</span>
+      </button>
+    </div>
+
+  </form>
+
+  @if (cargando()) {
+    <mat-progress-bar mode="indeterminate" style="margin-top: 20px;"></mat-progress-bar>
+  }
+
+  <mat-form-field appearance="outline" class="w-100" style="margin-top: 20px;">
+    <mat-label>Buscar en los resultados</mat-label>
+    <input matInput (keyup)="aplicarFiltroRapido($event)" placeholder="Nombre, DNI, país, tipo..." />
+    <mat-icon matSuffix>search</mat-icon>
+  </mat-form-field>
+
+  <table mat-table matSort [dataSource]="dataSource" class="mat-elevation-z8 table">
+
+    <!-- Columna ID -->
+    <ng-container matColumnDef="idProveedor">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Código </th>
+      <td mat-cell *matCellDef="let proveedor"> {{ proveedor.idProveedor }} </td>
+    </ng-container>
+
+    <!-- Columna Nombre -->
+    <ng-container matColumnDef="nombre">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Nombre </th>
+      <td mat-cell *matCellDef="let proveedor"> {{ proveedor.nombre }} </td>
+    </ng-container>
+
+    <!-- Columna DNI -->
+    <ng-container matColumnDef="dni">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> DNI </th>
+      <td mat-cell *matCellDef="let proveedor"> {{ proveedor.dni }} </td>
+    </ng-container>
+
+    <!-- Columna País -->
+    <ng-container matColumnDef="pais">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> País </th>
+      <td mat-cell *matCellDef="let proveedor"> {{ proveedor.pais?.nombre }} </td>
+    </ng-container>
+
+    <!-- Columna Tipo de Proveedor -->
+    <ng-container matColumnDef="tipoProveedor">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Tipo de Proveedor </th>
+      <td mat-cell *matCellDef="let proveedor"> {{ proveedor.tipo?.descripcion }} </td>
+    </ng-container>
+
+    <!-- Columna Estado -->
+    <ng-container matColumnDef="estado">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Estado </th>
+      <td mat-cell *matCellDef="let proveedor">
+        <span class="estado" [class.activo]="proveedor.estado == 1">
+          {{ proveedor.estado == 1 ? 'Activo' : 'Inactivo' }}
+        </span>
+      </td>
+    </ng-container>
+
+    <!-- Columna Fecha de creación -->
+    <ng-container matColumnDef="fechacreacion">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Fecha Creación </th>
+      <td mat-cell *matCellDef="let proveedor"> {{ proveedor.fechaRegistro | date:'dd/MM/yyyy' }} </td>
+    </ng-container>
+
+    <!-- Filas de cabecera y datos -->
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+    <!-- Fila cuando no hay datos -->
+    <tr class="mat-row" *matNoDataRow>
+      <td class="mat-cell" [attr.colspan]="displayedColumns.length">No se encontraron proveedores</td>
+    </tr>
+
+  </table>
+
+  <mat-paginator [pageSizeOptions]="[5, 10, 25]"
+                 [pageSize]="10"
+                 showFirstLastButtons
+                 aria-label="Paginación de proveedores">
+  </mat-paginator>
+
+</div>

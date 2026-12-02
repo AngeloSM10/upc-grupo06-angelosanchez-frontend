@@ -1,0 +1,72 @@
+<app-menu></app-menu>
+<div class="container">
+
+  <mat-toolbar color="primary">
+    <mat-icon aria-hidden="true" style="margin-right: 8px;">bar_chart</mat-icon>
+    <span role="heading" aria-level="1">Reporte de Reservas</span>
+  </mat-toolbar>
+
+  <div class="kpis">
+    <mat-card class="kpi">
+      <mat-card-content>
+        <div class="kpi-valor">{{ totalReservas() }}</div>
+        <div class="kpi-texto">Reservas registradas</div>
+      </mat-card-content>
+    </mat-card>
+    <mat-card class="kpi">
+      <mat-card-content>
+        <div class="kpi-valor">{{ totalPersonas() }}</div>
+        <div class="kpi-texto">Personas en total</div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- GRÁFICO 1: DONA - POR ESTADO -->
+  <mat-card class="chart-card">
+    <mat-card-header>
+      <mat-card-title>Reservas por estado</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      @if (hasEstado()) {
+        <div class="chart-container chart-container-pie">
+          <canvas baseChart [data]="estadoData()" [options]="doughnutOptions" [type]="'doughnut'"></canvas>
+        </div>
+      } @else {
+        <p class="sin-datos">Sin datos para mostrar</p>
+      }
+    </mat-card-content>
+  </mat-card>
+
+  <!-- GRÁFICO 2: BARRAS - POR MESA -->
+  <mat-card class="chart-card">
+    <mat-card-header>
+      <mat-card-title>Reservas y personas por mesa</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      @if (hasMesa()) {
+        <div class="chart-container">
+          <canvas baseChart [data]="mesaData()" [options]="barOptions" [type]="'bar'"></canvas>
+        </div>
+      } @else {
+        <p class="sin-datos">Sin datos para mostrar</p>
+      }
+    </mat-card-content>
+  </mat-card>
+
+  <!-- GRÁFICO 3: LÍNEA - POR MES -->
+  <mat-card class="chart-card">
+    <mat-card-header>
+      <mat-card-title>Reservas por mes</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      @if (hasMes()) {
+        <div class="chart-container">
+          <canvas baseChart [data]="mesData()" [options]="lineOptions" [type]="'line'"></canvas>
+        </div>
+      } @else {
+        <p class="sin-datos">Sin datos para mostrar</p>
+      }
+    </mat-card-content>
+  </mat-card>
+
+</div>

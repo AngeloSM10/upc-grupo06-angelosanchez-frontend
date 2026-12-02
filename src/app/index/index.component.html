@@ -1,0 +1,37 @@
+<app-menu></app-menu>
+
+<main class="container home">
+
+  <!-- Con sesión -->
+  <ng-container *ngIf="isLogged; else loggedOut">
+    <section class="hero">
+      <span class="hero-badge"><i class="fas fa-check-circle"></i> Sesión activa</span>
+      <h1 class="hero-title">Bienvenido, <span class="hero-name">{{ nombreUsuario }}</span></h1>
+      <p class="hero-sub">Elige una opción del menú superior o entra directamente desde los accesos rápidos.</p>
+    </section>
+
+    <section class="accesos" *ngIf="accesos.length > 0">
+      <h2 class="accesos-title">Accesos rápidos</h2>
+      <div class="accesos-grid">
+        <a *ngFor="let item of accesos"
+           class="acceso-card"
+           [routerLink]="['/', item.ruta]">
+          <span class="acceso-icon"><i class="fas" [ngClass]="icono(item.tipo)"></i></span>
+          <span class="acceso-nombre">{{ item.nombre }}</span>
+          <i class="fas fa-arrow-right acceso-go"></i>
+        </a>
+      </div>
+    </section>
+  </ng-container>
+
+  <!-- Sin sesión -->
+  <ng-template #loggedOut>
+    <section class="hero hero-out">
+      <span class="hero-icon"><i class="fas fa-lock"></i></span>
+      <h1 class="hero-title">Bienvenido</h1>
+      <p class="hero-sub">Para acceder a las opciones del sistema debes iniciar sesión.</p>
+      <a class="hero-btn" routerLink="/login"><i class="fas fa-sign-in-alt"></i> Iniciar sesión</a>
+    </section>
+  </ng-template>
+
+</main>

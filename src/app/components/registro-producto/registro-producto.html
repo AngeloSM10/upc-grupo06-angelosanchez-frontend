@@ -1,0 +1,53 @@
+<app-menu></app-menu>
+<div class="container">
+    <mat-toolbar color="primary">
+        <span role="heading">Registro de Nuevo Producto</span>
+    </mat-toolbar>
+
+    
+  <form [formGroup]="forms"
+    class="form-grid"
+    autocomplete="off"
+    (ngSubmit)="enviar()"
+    style="margin-top: 20px;"
+  >
+
+  <mat-form-field>
+    <mat-label>Nombre</mat-label>
+    <input matInput formControlName="nombre" placeholder="Ej. Lapicero" maxlength="80" />
+  </mat-form-field>
+
+<mat-form-field>
+    <mat-label>Precio</mat-label>
+    <input matInput formControlName="precio" placeholder="Ej. 80.0" maxlength="80" />
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Stock</mat-label>
+    <input matInput formControlName="stock" placeholder="Ej. 50" maxlength="80" />
+  </mat-form-field>
+
+   <mat-form-field >
+    <mat-label>Categoría</mat-label>
+    <mat-select formControlName="categoria" placeholder="Seleccione">
+         <mat-option *ngFor="let aux of lstCategorias" [value]="aux.idCategoria">
+            {{ aux.descripcion }}
+          </mat-option>
+     </mat-select>
+   </mat-form-field>
+
+   <div class="grid-full form-actions">
+      <button
+          mat-raised-button
+          color="primary"
+          type="submit"
+        >
+           <mat-icon>save</mat-icon>
+           <span>Registrar Producto</span>
+        </button>
+    </div>
+
+  </form>
+
+
+</div>   

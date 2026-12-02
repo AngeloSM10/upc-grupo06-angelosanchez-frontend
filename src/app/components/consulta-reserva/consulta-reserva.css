@@ -1,0 +1,53 @@
+.container {
+  max-width: 80%;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px 24px;
+}
+
+.grid-full {
+  grid-column: 1 / -1;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.form-actions button {
+  min-width: 200px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+mat-toolbar {
+  border-radius: 6px;
+}
+
+.tabla-scroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+}
+
+.estado {
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  background: #eceff1;
+  color: #455a64;
+}
+.estado.disponible { background: #e3f6e8; color: #1a7f37; }
+.estado.ocupada    { background: #fde8e8; color: #b42318; }
+.estado.reservada  { background: #fff4d6; color: #9a6700; }

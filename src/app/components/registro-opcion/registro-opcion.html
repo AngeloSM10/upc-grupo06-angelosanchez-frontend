@@ -1,0 +1,55 @@
+<app-menu></app-menu>
+<div class="container">
+  <mat-toolbar color="primary">
+    <span role="heading">Registro de Nueva Opción</span>
+  </mat-toolbar>
+
+  <form [formGroup]="forms"
+    class="form-grid"
+    autocomplete="off"
+    (ngSubmit)="enviar()"
+    style="margin-top: 20px;"
+  >
+
+    <mat-form-field>
+      <mat-label>Nombre</mat-label>
+      <input matInput formControlName="nombre" placeholder="Ej. Registro Rol" maxlength="45" />
+      <mat-error *ngIf="forms.controls.nombre.hasError('required')">El nombre es obligatorio</mat-error>
+      <mat-error *ngIf="forms.controls.nombre.hasError('minlength')">Mínimo 3 caracteres</mat-error>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Ruta</mat-label>
+      <input matInput formControlName="ruta" placeholder="Ej. registroRol" />
+      <mat-hint>Debe coincidir con el path definido en app.routes.ts</mat-hint>
+      <mat-error *ngIf="forms.controls.ruta.hasError('required')">La ruta es obligatoria</mat-error>
+      <mat-error *ngIf="forms.controls.ruta.hasError('pattern')">Solo letras, números, guion y guion bajo</mat-error>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Tipo</mat-label>
+      <mat-select formControlName="tipo" placeholder="Seleccione">
+        <mat-option *ngFor="let aux of lstTipos" [value]="aux.id">
+          {{ aux.nombre }}
+        </mat-option>
+      </mat-select>
+      <mat-error>Seleccione el tipo</mat-error>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Estado</mat-label>
+      <mat-select formControlName="estado">
+        <mat-option value="1">Activo</mat-option>
+        <mat-option value="0">Inactivo</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <div class="grid-full form-actions">
+      <button mat-raised-button color="primary" type="submit">
+        <mat-icon>save</mat-icon>
+        <span>Registrar Opción</span>
+      </button>
+    </div>
+
+  </form>
+</div>

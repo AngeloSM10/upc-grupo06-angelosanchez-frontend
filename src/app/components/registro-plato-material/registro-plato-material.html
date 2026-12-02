@@ -1,0 +1,116 @@
+<app-menu></app-menu>
+<div class="container">
+  <mat-toolbar color="primary">
+    <mat-icon aria-hidden="true" style="margin-right: 8px;">restaurant_menu</mat-icon>
+    <span role="heading">Registro de Nuevo Plato</span>
+  </mat-toolbar>
+
+  <form
+    [formGroup]="forms"
+    class="form-grid"
+    autocomplete="off"
+    (ngSubmit)="enviar()"
+    style="margin-top: 20px;"
+  >
+    <!-- Nombre -->
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Nombre del Plato</mat-label>
+      <input matInput formControlName="nombre" placeholder="Ej. Lomo Saltado" maxlength="80" />
+      <mat-icon matSuffix aria-hidden="true">fastfood</mat-icon>
+      @if (getError('nombre')) {
+        <mat-error>{{ getError('nombre') }}</mat-error>
+      }
+    </mat-form-field>
+
+    <!-- Categoría -->
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Categoría</mat-label>
+      <mat-select formControlName="categoria" placeholder="Seleccione una categoría">
+        @for (cat of categorias; track cat) {
+          <mat-option [value]="cat">{{ cat }}</mat-option>
+        }
+      </mat-select>
+      <mat-icon matSuffix aria-hidden="true">category</mat-icon>
+      @if (getError('categoria')) {
+        <mat-error>{{ getError('categoria') }}</mat-error>
+      }
+    </mat-form-field>
+
+    <!-- Precio -->
+    <mat-form-field appearance="outline" class="w-100" hintLabel="Mínimo S/ 0.50">
+      <mat-label>Precio</mat-label>
+      <input matInput type="number" step="0.50" formControlName="precio" placeholder="0.00" />
+      <mat-icon matSuffix aria-hidden="true">payments</mat-icon>
+      @if (getError('precio')) {
+        <mat-error>{{ getError('precio') }}</mat-error>
+      }
+    </mat-form-field>
+
+    <!-- Tiempo -->
+    <mat-form-field appearance="outline" class="w-100" hintLabel="Entre 1 y 300 minutos">
+      <mat-label>Tiempo de Preparación (min)</mat-label>
+      <input matInput type="number" formControlName="tiempo" placeholder="Ej. 20" />
+      <mat-icon matSuffix aria-hidden="true">timer</mat-icon>
+      @if (getError('tiempo')) {
+        <mat-error>{{ getError('tiempo') }}</mat-error>
+      }
+    </mat-form-field>
+
+    <!-- Fecha -->
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Fecha de Incorporación</mat-label>
+      <input matInput [matDatepicker]="picker" formControlName="fechaIncorporacion" />
+      <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+      @if (getError('fechaIncorporacion')) {
+        <mat-error>{{ getError('fechaIncorporacion') }}</mat-error>
+      }
+    </mat-form-field>
+
+    <!-- Nivel picante -->
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Nivel Picante</mat-label>
+      <mat-select formControlName="nivelPicante" placeholder="Seleccione un nivel">
+        @for (nivel of nivelesPicante; track nivel) {
+          <mat-option [value]="nivel">{{ nivel }}</mat-option>
+        }
+      </mat-select>
+      <mat-icon matSuffix aria-hidden="true">local_fire_department</mat-icon>
+      @if (getError('nivelPicante')) {
+        <mat-error>{{ getError('nivelPicante') }}</mat-error>
+      }
+    </mat-form-field>
+
+    <!-- Descripción (ocupa las 2 columnas) -->
+    <mat-form-field appearance="outline" class="w-100 grid-full" hintLabel="Máximo 300 caracteres">
+      <mat-label>Descripción</mat-label>
+      <textarea
+        matInput
+        formControlName="descripcion"
+        rows="3"
+        maxlength="300"
+        placeholder="Ingredientes principales..."
+      ></textarea>
+      @if (getError('descripcion')) {
+        <mat-error>{{ getError('descripcion') }}</mat-error>
+      }
+    </mat-form-field>
+
+    <!-- Botón -->
+    <div class="grid-full form-actions">
+      <button
+          mat-raised-button
+          color="primary"
+          type="submit"
+          [disabled]="forms.invalid || isSubmitting()"
+        >
+          @if (isSubmitting()) {
+            <mat-spinner diameter="20" class="btn-spinner"></mat-spinner>
+          } @else {
+            <mat-icon>save</mat-icon>
+          }
+          <span>{{ isSubmitting() ? 'Registrando...' : 'Registrar Plato' }}</span>
+        </button>
+    </div>
+  </form>
+</div>

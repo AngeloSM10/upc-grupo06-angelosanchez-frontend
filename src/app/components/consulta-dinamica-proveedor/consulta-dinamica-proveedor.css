@@ -1,0 +1,50 @@
+.container {
+  max-width: 80%;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* Layout responsive con CSS Grid (reemplaza las clases Bootstrap) */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px 24px;
+}
+
+.grid-full {
+  grid-column: 1 / -1;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.form-actions button {
+  min-width: 200px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Ajuste opcional del toolbar */
+mat-toolbar {
+  border-radius: 6px;
+}
+
+
+.form-actions { gap: 12px; }
+
+.estado {
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  background: #fde8e8;
+  color: #b42318;
+}
+.estado.activo {
+  background: #e3f6e8;
+  color: #1a7f37;
+}

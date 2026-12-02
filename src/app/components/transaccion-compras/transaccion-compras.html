@@ -1,0 +1,201 @@
+<app-menu></app-menu>
+<div class="container">
+
+  <mat-toolbar color="primary">
+    <span>Transacción de Compras</span>
+  </mat-toolbar>
+
+  <p class="intro">
+    Una compra se registra con <b>4 operaciones</b>: cabecera (<code>compra</code>), detalle (<code>detalle_compra</code>),
+    aumento del stock (<code>producto</code>) y total. Con <code>&#64;Transactional</code> se guardan <b>todas o ninguna</b>.
+  </p>
+
+  <!-- ================= 1. Datos de la compra ================= -->
+  <section class="panel">
+    <h3>1. Datos de la compra</h3>
+    <div class="row">
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Proveedor (activos)</mat-label>
+          <mat-select [value]="idProveedor()" (selectionChange)="idProveedor.set($event.value)">
+            @for (p of lstProveedores(); track p.idProveedor) {
+              <mat-option [value]="p.idProveedor">{{ p.nombre }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Registrado por</mat-label>
+          <input matInput [value]="nombreUsuario || 'Inicie sesión para registrar compras'" readonly>
+        </mat-form-field>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2. Productos ================= -->
+  <section class="panel">
+    <h3>2. Productos</h3>
+    <div class="row">
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Producto</mat-label>
+          <mat-select [value]="idProducto()" (selectionChange)="idProducto.set($event.value)">
+            @for (p of lstProductos(); track p.idProducto) {
+              <mat-option [value]="p.idProducto">{{ p.nombre }} — S/ {{ p.precio | number:'1.2-2' }} (stock {{ p.stock }})</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="col-md-3">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Cantidad</mat-label>
+          <input matInput type="number" min="1" [value]="cantidad()" (input)="onCantidad($event)">
+        </mat-form-field>
+      </div>
+      <div class="col-md-3 d-flex align-items-center">
+        <button mat-raised-button color="primary" type="button" (click)="agregarLinea()">Agregar</button>
+      </div>
+    </div>
+
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th class="num">Precio</th>
+          <th class="num">Cantidad</th>
+          <th class="num">Subtotal</th>
+          <th class="num">Stock actual → después</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (l of lineas(); track l.idProducto) {
+          <tr>
+            <td>{{ l.nombre }}</td>
+            <td class="num">{{ l.precio | number:'1.2-2' }}</td>
+            <td class="num">{{ l.cantidad }}</td>
+            <td class="num">{{ l.precio * l.cantidad | number:'1.2-2' }}</td>
+            <td class="num">{{ l.stock }} → <b>{{ l.stock + l.cantidad }}</b></td>
+            <td class="num">
+              <button mat-button color="warn" type="button" (click)="quitarLinea(l.idProducto)">Quitar</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="6" class="vacio">Aún no agregó productos</td></tr>
+        }
+      </tbody>
+      @if (lineas().length > 0) {
+        <tfoot>
+          <tr>
+            <td colspan="3" class="num"><b>TOTAL</b></td>
+            <td class="num"><b>S/ {{ total() | number:'1.2-2' }}</b></td>
+            <td colspan="2"></td>
+          </tr>
+        </tfoot>
+      }
+    </table>
+  </section>
+
+  <!-- ================= 3. Demostración ================= -->
+  <section class="panel demo">
+    <h3>3. Modo demostración (docente)</h3>
+    <div class="opciones">
+      <label>
+        <input type="checkbox" [checked]="conTransaccion()" (change)="conTransaccion.set(!conTransaccion())">
+        Usar <code>&#64;Transactional</code>
+        <small>({{ conTransaccion() ? 'POST /compra' : 'POST /compra/sin-transaccion' }})</small>
+      </label>
+      <label>
+        <input type="checkbox" [checked]="forzarProductoInexistente()" (change)="forzarProductoInexistente.set(!forzarProductoInexistente())">
+        Agregar al final un producto que no existe
+        <small>(falla en la última línea)</small>
+      </label>
+      <label>
+        <input type="checkbox" [checked]="simularError()" (change)="simularError.set(!simularError())">
+        Simular error al final
+        <small>(cuando ya se guardó todo)</small>
+      </label>
+    </div>
+    <p class="ayuda">
+      Pruebe primero sin marcar nada (COMMIT). Luego marque «producto que no existe» <b>con</b> &#64;Transactional (ROLLBACK)
+      y repita <b>sin</b> &#64;Transactional: verá una compra inconsistente en el historial y el stock modificado.
+    </p>
+  </section>
+
+  <div class="acciones">
+    <button mat-raised-button color="primary" type="button" [disabled]="enviando()" (click)="registrar()">
+      {{ enviando() ? 'Registrando...' : 'Registrar compra' }}
+    </button>
+    <button mat-stroked-button type="button" (click)="limpiar()">Limpiar</button>
+  </div>
+
+  <!-- ================= Resultado ================= -->
+  @if (resultado(); as r) {
+    <div class="resultado" [ngClass]="r.clase">
+      <b>{{ r.titulo }}</b>
+      <div>{{ r.detalle }}</div>
+    </div>
+  }
+
+  @if (ultimaCompra(); as c) {
+    <section class="panel">
+      <h3>Compra registrada N° {{ c.idCompra }}</h3>
+      <p>Proveedor: <b>{{ c.proveedor }}</b> · Usuario: <b>{{ c.usuario }}</b> · Total: <b>S/ {{ c.total | number:'1.2-2' }}</b></p>
+      <table class="tabla">
+        <thead>
+          <tr><th>Producto</th><th class="num">Cantidad</th><th class="num">P. unitario</th><th class="num">Subtotal</th><th class="num">Stock actual</th></tr>
+        </thead>
+        <tbody>
+          @for (d of c.detalle; track d.producto) {
+            <tr>
+              <td>{{ d.producto }}</td>
+              <td class="num">{{ d.cantidad }}</td>
+              <td class="num">{{ d.precioUnitario | number:'1.2-2' }}</td>
+              <td class="num">{{ d.subtotal | number:'1.2-2' }}</td>
+              <td class="num">{{ d.stockActual }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </section>
+  }
+
+  <!-- ================= Historial (lo que SÍ quedó en la base de datos) ================= -->
+  <section class="panel">
+    <div class="historial-head">
+      <h3>Historial de compras (lo que quedó guardado en la base de datos)</h3>
+      <button mat-stroked-button type="button" (click)="recargar()">Actualizar</button>
+    </div>
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th>N°</th><th>Fecha</th><th>Proveedor</th><th>Usuario</th>
+          <th class="num">Líneas</th><th class="num">Total</th><th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (c of lstCompras(); track c.idCompra) {
+          <tr [class.inconsistente]="esInconsistente(c)">
+            <td>{{ c.idCompra }}</td>
+            <td>{{ c.fechaCompra | date:'dd/MM/yyyy HH:mm' }}</td>
+            <td>{{ c.proveedor }}</td>
+            <td>{{ c.usuario }}</td>
+            <td class="num">{{ c.detalle?.length ?? 0 }}</td>
+            <td class="num">{{ c.total | number:'1.2-2' }}</td>
+            <td>
+              @if (esInconsistente(c)) {
+                <span class="etiqueta mala">Inconsistente</span>
+              } @else {
+                <span class="etiqueta buena">Completa</span>
+              }
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="7" class="vacio">No hay compras registradas</td></tr>
+        }
+      </tbody>
+    </table>
+  </section>
+
+</div>

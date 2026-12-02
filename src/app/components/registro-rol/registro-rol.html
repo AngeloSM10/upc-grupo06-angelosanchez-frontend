@@ -1,0 +1,50 @@
+<app-menu></app-menu>
+<div class="container">
+  <mat-toolbar color="primary">
+    <span role="heading">Registro de Nuevo Rol</span>
+  </mat-toolbar>
+
+  <form [formGroup]="forms"
+    class="form-grid"
+    autocomplete="off"
+    (ngSubmit)="enviar()"
+    style="margin-top: 20px;"
+  >
+
+    <mat-form-field>
+      <mat-label>Nombre del rol</mat-label>
+      <input matInput formControlName="nombre" placeholder="Ej. Supervisor" maxlength="45" />
+      <mat-error *ngIf="forms.controls.nombre.hasError('required')">El nombre es obligatorio</mat-error>
+      <mat-error *ngIf="forms.controls.nombre.hasError('minlength')">Mínimo 3 caracteres</mat-error>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Estado</mat-label>
+      <mat-select formControlName="estado">
+        <mat-option value="1">Activo</mat-option>
+        <mat-option value="0">Inactivo</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Selección múltiple = filas de la tabla rol_has_opcion -->
+    <mat-form-field class="grid-full">
+      <mat-label>Opciones del rol</mat-label>
+      <mat-select formControlName="idOpciones" multiple placeholder="Seleccione una o más opciones">
+        <mat-optgroup *ngFor="let g of lstGrupos()" [label]="g.titulo">
+          <mat-option *ngFor="let op of g.opciones" [value]="op.idOpcion">
+            {{ op.nombre }}
+          </mat-option>
+        </mat-optgroup>
+      </mat-select>
+      <mat-error>Seleccione al menos una opción</mat-error>
+    </mat-form-field>
+
+    <div class="grid-full form-actions">
+      <button mat-raised-button color="primary" type="submit">
+        <mat-icon>save</mat-icon>
+        <span>Registrar Rol</span>
+      </button>
+    </div>
+
+  </form>
+</div>

@@ -1,0 +1,67 @@
+<div class="dialog-form">
+  <mat-toolbar color="primary">
+    <span>Actualiza Proveedor</span>
+  </mat-toolbar>
+
+  <form [formGroup]="forms" autocomplete="off" (ngSubmit)="actualizarProveedor()" style="margin-top: 24px;">
+
+    <div class="row">
+      <div class="col-md-12">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Nombre</mat-label>
+          <input matInput formControlName="nombre" placeholder="Nombre del proveedor" maxlength="80">
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>DNI</mat-label>
+          <input matInput formControlName="dni" placeholder="Ej. 12345678" maxlength="8">
+          @if (forms.controls.dni.hasError('pattern')) {
+            <mat-error>Debe tener 8 dígitos</mat-error>
+          }
+        </mat-form-field>
+      </div>
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Estado</mat-label>
+          <mat-select formControlName="estado">
+            <mat-option [value]="1">Activo</mat-option>
+            <mat-option [value]="0">Inactivo</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Tipo</mat-label>
+          <mat-select formControlName="tipo">
+            @for (aux of lstTipos(); track aux.idDataCatalogo) {
+              <mat-option [value]="aux.idDataCatalogo">{{ aux.descripcion }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>País</mat-label>
+          <mat-select formControlName="pais">
+            @for (aux of lstPaises(); track aux.idPais) {
+              <mat-option [value]="aux.idPais">{{ aux.nombre }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="acciones">
+      <button mat-raised-button color="primary" type="submit" [disabled]="forms.invalid">Actualiza</button>
+      <button mat-raised-button type="button" [mat-dialog-close]="2">Salir</button>
+    </div>
+
+  </form>
+</div>

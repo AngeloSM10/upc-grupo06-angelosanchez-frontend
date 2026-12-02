@@ -1,0 +1,14 @@
+.dialog-form {
+  padding: 16px 24px 24px;
+}
+
+mat-toolbar {
+  border-radius: 6px;
+}
+
+.acciones {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 8px;
+}

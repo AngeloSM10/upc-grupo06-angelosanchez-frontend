@@ -1,0 +1,64 @@
+.container {
+  padding: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+mat-toolbar {
+  margin-bottom: 24px;
+  border-radius: 8px;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.kpi {
+  text-align: center;
+  border-radius: 12px;
+}
+
+.kpi-valor {
+  font-size: 36px;
+  font-weight: 700;
+  color: #1565c0;
+}
+
+.kpi-texto {
+  color: #546e7a;
+}
+
+.chart-card {
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+
+.chart-card mat-card-header {
+  padding: 16px 16px 0 16px;
+}
+
+.chart-container {
+  position: relative;
+  height: 380px;
+  width: 100%;
+  padding: 16px;
+}
+
+.chart-container-pie {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.sin-datos {
+  text-align: center;
+  color: #78909c;
+  padding: 24px;
+}
+
+@media (max-width: 768px) {
+  .container { padding: 10px; }
+  .chart-container { height: 300px; padding: 8px; }
+}

@@ -1,0 +1,64 @@
+<app-menu></app-menu>
+
+<main class="container revistas">
+
+  <header class="revistas-head">
+    <div class="revistas-title">
+      <span class="revistas-icon"><i class="fas fa-book-open"></i></span>
+      <div>
+        <h1>Lista de Revistas</h1>
+        <p>Catálogo de revistas registradas</p>
+      </div>
+    </div>
+    <span class="revistas-total">
+      {{ lstRevistas().length }} {{ lstRevistas().length === 1 ? 'revista' : 'revistas' }}
+    </span>
+  </header>
+
+  <div class="revistas-card">
+    <div class="table-responsive">
+      <table id="idTabla" class="table revistas-table align-middle mb-0">
+        <thead>
+          <tr>
+            <th class="col-id">ID</th>
+            <th>Nombre</th>
+            <th>País</th>
+            <th>Tipo de Revista</th>
+            <th>Fecha creación</th>
+            <th class="text-center">Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (revista of lstRevistas(); track revista.idRevista) {
+            <tr>
+              <td class="col-id">{{ revista.idRevista }}</td>
+              <td class="fw-semibold">{{ revista.nombre }}</td>
+              <td>{{ revista.pais ? revista.pais.nombre : '—' }}</td>
+              <td>
+                @if (revista.tipoRevista) {
+                  <span class="chip-tipo">{{ revista.tipoRevista.descripcion }}</span>
+                } @else {
+                  —
+                }
+              </td>
+              <td>{{ revista.fechaCreacion ? (revista.fechaCreacion | date:'dd/MM/yyyy') : '—' }}</td>
+              <td class="text-center">
+                <span class="badge-estado" [class.activo]="revista.estado == 1">
+                  {{ revista.estado == 1 ? 'Activo' : 'Inactivo' }}
+                </span>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="vacio">
+                <i class="fas fa-inbox"></i>
+                <span>No hay revistas registradas</span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</main>

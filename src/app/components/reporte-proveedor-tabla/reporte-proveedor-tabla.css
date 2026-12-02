@@ -1,0 +1,7 @@
+.reporte { padding-bottom: 40px; }
+
+@media print {
+  .no-print { display: none !important; }
+  .reporte { margin: 0; max-width: 100%; }
+  table, .col-md-6 { page-break-inside: avoid; break-inside: avoid; }
+}

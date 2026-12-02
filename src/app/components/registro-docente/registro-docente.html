@@ -1,0 +1,74 @@
+<app-menu></app-menu>
+<div class="container">
+   <mat-toolbar color="primary">
+        <span role="heading">Registro de Nuevo Docente</span>
+   </mat-toolbar>
+  
+  <!-- Alertas de éxito o error -->
+  @if (mensajeExito) {
+    <div class="alert alert-success" style="margin-top: 20px;">{{ mensajeExito }}</div>
+  }
+  @if (mensajeError) {
+    <div class="alert alert-danger" style="margin-top: 20px;">{{ mensajeError }}</div>
+  }
+
+  <form [formGroup]="formsDoc"
+    class="form-grid"
+    autocomplete="off"
+    (ngSubmit)="enviar()"
+    style="margin-top: 20px;"
+  >
+
+  <mat-form-field>
+    <mat-label>Nombre</mat-label>
+    <input matInput formControlName="nombre" placeholder="Ej. Juan Perez" maxlength="80" />
+  </mat-form-field>
+
+  <mat-form-field >
+    <mat-label>Departamento</mat-label>
+    <mat-select formControlName="departamento" placeholder="Seleccione" 
+                             (selectionChange)="cargaProvincia()">
+         <mat-option *ngFor="let aux of lstDepartamentos" [value]="aux">
+               {{ aux }}
+         </mat-option>
+     </mat-select>
+   </mat-form-field>
+
+
+   <mat-form-field >
+    <mat-label>Provincia</mat-label>
+    <mat-select formControlName="provincia" placeholder="Seleccione"
+                        (selectionChange)="cargaDistrito()">
+         <mat-option *ngFor="let aux of lstProvincias" [value]="aux">
+               {{ aux }}
+         </mat-option>
+     </mat-select>
+   </mat-form-field>
+
+   <mat-form-field >
+    <mat-label>Distrito</mat-label>
+    <mat-select formControlName="distrito" placeholder="Seleccione">
+         <mat-option *ngFor="let aux of lstDistritos" [value]="aux.idUbigeo">
+               {{ aux.distrito }}
+         </mat-option>
+     </mat-select>
+   </mat-form-field>
+
+   <div class="grid-full form-actions">
+      <button
+          mat-raised-button
+          color="primary"
+          type="submit"
+          [disabled]="formsDoc.invalid"
+        >
+           <mat-icon>save</mat-icon>
+           <span>Registrar Docente</span>
+        </button>
+   </div>
+
+  </form>
+
+
+  
+
+</div>
