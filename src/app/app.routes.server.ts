@@ -1,8 +1,9 @@
 import { RenderMode, ServerRoute } from '@angular/ssr';
 
+// Sin prerender: las pantallas consumen la API y se renderizan en el navegador.
 export const serverRoutes: ServerRoute[] = [
-  { path: 'registroReserva', renderMode: RenderMode.Client },
-  { path: 'consultaReserva', renderMode: RenderMode.Client },
-  { path: 'reporteReserva', renderMode: RenderMode.Client },
-  { path: '**', renderMode: RenderMode.Prerender }
+  {
+    path: '**',
+    renderMode: RenderMode.Client
+  }
 ];
